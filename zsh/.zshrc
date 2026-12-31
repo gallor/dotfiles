@@ -22,6 +22,9 @@ fi
 fpath=($HOME/.zsh $fpath)
 fpath+=~/.zfunc
 
+# Add asdf completions
+fpath=(${ASDF_DATA_DIR:-$HOME/.asdf}/completions $fpath)
+
 # Autocomplete
 autoload -Uz compinit
 autoload -Uz bashcompinit
@@ -83,18 +86,14 @@ fi
 # Add kubectl Krew to path
 export PATH="$HOME/.local/bin:${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 
-# Add asdf to Path
-export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
-fpath=(${ASDF_DATA_DIR:-$HOME/.asdf}/completions $fpath)
-autoload -Uz compinit && compinit
 
 # Don't close shell when hitting CTRL D
 set -o ignoreeof
 
 # NVM
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# export NVM_DIR="$HOME/.nvm"
+# [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+# [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 
 # >>> conda initialize >>>
@@ -198,18 +197,42 @@ zstyle ':fzf-tab:*' popup-min-size 75 15
 lazyload nvm -- "source ~/.nvm/nvm.sh"
 
 
+# Claude Code: clean up the per-pane tmux status/notification temp files on exit.
+# update-tmux.sh writes /tmp/claude-{status,tools,ctx-hist}-$TMUX_PANE; remove
+# them when claude exits so a stale label/sparkline doesn't linger in this pane.
+# Only define the wrapper when claude is actually installed, so the shell is
+# unaffected on machines without it.
+if (( $+commands[claude] )); then
+  claude() {
+    command claude "$@"
+    local ret=$?
+    if [[ -n "$TMUX_PANE" ]]; then
+      rm -f "/tmp/claude-status-${TMUX_PANE}" \
+            "/tmp/claude-tools-${TMUX_PANE}" \
+            "/tmp/claude-ctx-hist-${TMUX_PANE}"
+      tmux set-option -uw @claude_state 2>/dev/null
+      tmux set-option -uw @claude_type 2>/dev/null
+    fi
+    return $ret
+  }
+fi
+
+
 # Use this in conjunction with the top profiling line
 # zprof
+
+# Unload Zephyr trash utility
+unfunction trash 2>/dev/null
 
 # bun completions
 [ -s "/home/gallor/.bun/_bun" ] && source "/home/gallor/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
+export ASDF_DATA_DIR="$HOME/.asdf"
+export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$BUN_INSTALL/bin:$PATH"
 # The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=(/Users/grant/.docker/completions $fpath)
+fpath=(/Users/gallor/.docker/completions $fpath)
 autoload -Uz compinit
 (( ${+_comps[docker]} )) || compinit
 # End of Docker CLI completions
-
