@@ -236,3 +236,4 @@ fpath=(/Users/gallor/.docker/completions $fpath)
 autoload -Uz compinit
 (( ${+_comps[docker]} )) || compinit
 # End of Docker CLI completions
+export PATH=/opt/homebrew/opt/trash-cli/bin:$PATH
