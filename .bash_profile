@@ -1,3 +1,7 @@
+# The following lines were added by Docker Desktop to add commands to your PATH.
+export PATH="$PATH:/Users/grant/.docker/bin"
+# End of Docker Desktop section.
+
 # Source bashrc
 # if [ -f ~/.bashrc ]; then
 #   source ~/.bashrc
@@ -96,3 +100,5 @@ export NVM_DIR="$HOME/.nvm"
 
 source $HOME/.local/opt/fzf-obc/bin/fzf-obc.bash
 . "$HOME/.cargo/env"
+
+. "$HOME/.local/share/../bin/env"

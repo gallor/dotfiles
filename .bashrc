@@ -42,3 +42,5 @@ if [ -f "/home/gallor/mambaforge/etc/profile.d/mamba.sh" ]; then
 fi
 # <<< conda initialize <<<
 
+
+. "$HOME/.local/share/../bin/env"

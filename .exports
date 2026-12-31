@@ -38,6 +38,9 @@ export MAVEN_HOME=$HOME/dev/java/lib/apache-maven-3.5.4/bin
 # Command Line Colors
 export CLICOLOR=1
 
+# Tell UV to use it's version of python
+export UV_PYTHON_PREFERENCE=managed
+
 # --files: List files that would be searched but do not search
 # --no-ignore: Do not respect .gitignore, etc...
 # --hidden: Search hidden files and folders
