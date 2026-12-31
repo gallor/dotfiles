@@ -221,6 +221,9 @@ fi
 # Use this in conjunction with the top profiling line
 # zprof
 
+# Unload Zephyr trash utility
+unfunction trash 2>/dev/null
+
 # bun completions
 [ -s "/home/gallor/.bun/_bun" ] && source "/home/gallor/.bun/_bun"
 
@@ -228,3 +231,8 @@ fi
 export BUN_INSTALL="$HOME/.bun"
 export ASDF_DATA_DIR="$HOME/.asdf"
 export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$BUN_INSTALL/bin:$PATH"
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/gallor/.docker/completions $fpath)
+autoload -Uz compinit
+(( ${+_comps[docker]} )) || compinit
+# End of Docker CLI completions
